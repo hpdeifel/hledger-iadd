@@ -348,7 +348,7 @@ isDuplicateTransaction  journal trans = any ((==EQ) . cmpTransaction trans) (HL.
     -- | Posting attributes that are compared to determine duplicates
     postingAttributes =
       [ cmp HL.pdate, cmp HL.pdate2, cmp HL.pstatus, cmp HL.paccount
-      , cmpMixedAmount `on` HL.pamount, cmpPType `on` HL.ptype
+      , cmpMixedAmount `on` HL.pamount, cmpPType `on` HL.preal
       , fmap fold . liftA2 cmpBalanceAssertion `on` HL.pbalanceassertion
       ]
 
@@ -368,11 +368,11 @@ isDuplicateTransaction  journal trans = any ((==EQ) . cmpTransaction trans) (HL.
       mconcat (zipWith (lexical postingAttributes) (sortPostings ps1) (sortPostings ps2))
 
     -- | Compare two posting styles (this should really be an Eq instance)
-    cmpPType :: HL.PostingType -> HL.PostingType -> Ordering
+    cmpPType :: HL.PostingRealness -> HL.PostingRealness -> Ordering
     cmpPType = compare `on` pTypeToInt
       where
-        pTypeToInt :: HL.PostingType -> Int
-        pTypeToInt HL.RegularPosting = 0
+        pTypeToInt :: HL.PostingRealness -> Int
+        pTypeToInt HL.RealPosting = 0
         pTypeToInt HL.VirtualPosting = 1
         pTypeToInt HL.BalancedVirtualPosting = 2
 

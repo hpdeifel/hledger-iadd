@@ -1,3 +1,7 @@
+# NEXT VERSION
+
+  - dependencies: Allow vty 6.7, update to hledger-lib 2.0
+
 # 1.3.23  [2026-09-28]
 
   - dependencies: Allow hledger-lib 1.52, vty 6.6, megaparsec 9.9
