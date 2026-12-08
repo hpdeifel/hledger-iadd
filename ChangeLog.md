@@ -1,4 +1,4 @@
-# NEXT VERSION
+# 1.3.24  [2026-12-08]
 
   - dependencies: Allow vty 6.7, update to hledger-lib 2.0
 
